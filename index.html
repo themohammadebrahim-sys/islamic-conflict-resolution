@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صندوق حل النزاعات التفاعلي 🕌</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Effects Background -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Splash Intro Screen (10-15 seconds) -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <span class="splash-icon">🕌</span>
+                <div class="splash-ring"></div>
+                <div class="splash-ring delay-1"></div>
+                <div class="splash-ring delay-2"></div>
+            </div>
+            <h1 class="splash-title">صندوق حل النزاعات</h1>
+            <p class="splash-subtitle">تطبيق تفاعلي لتعلم الأخلاق الإسلامية</p>
+            <div class="splash-loading">
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loadingFill"></div>
+                </div>
+                <p class="loading-text">جاري التحميل...</p>
+            </div>
+            <div class="splash-features">
+                <span class="feature-badge">📚 11 حديث</span>
+                <span class="feature-badge">🎯 تفاعلي</span>
+                <span class="feature-badge">✨ ممتع</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen" style="display: none;">
+        <div class="welcome-content">
+            <h1 class="welcome-title">
+                <span class="title-icon">🕌</span>
+                تعلم الأخلاق الإسلامية
+                <span class="title-icon">📚</span>
+            </h1>
+            <p class="welcome-subtitle">اختر الوحدة التعليمية التي تريد استكشافها</p>
+            
+            <!-- Main Menu Grid -->
+            <div class="menu-grid">
+                <div class="menu-card original" onclick="startOriginalGame()">
+                    <div class="menu-icon">🎮</div>
+                    <h3>لعبة الأحاديث</h3>
+                    <p>اختبر معرفتك بأحاديث النبي ﷺ</p>
+                    <span class="menu-badge">تفاعلي</span>
+                </div>
+                
+                <div class="menu-card project1" onclick="startProject(1)">
+                    <div class="menu-icon">🧪</div>
+                    <h3>مختبر تعديل السلوك</h3>
+                    <p>تعرف على عوامل السلوك وأساليب تعديله</p>
+                    <span class="menu-badge">وحدة 1</span>
+                </div>
+                
+                <div class="menu-card project2" onclick="startProject(2)">
+                    <div class="menu-icon">⚙️</div>
+                    <h3>محرك المبادئ والقيم</h3>
+                    <p>الصدق، الإصلاح، صلة الأرحام</p>
+                    <span class="menu-badge">وحدة 2</span>
+                </div>
+                
+                <div class="menu-card project3" onclick="startProject(3)">
+                    <div class="menu-icon">📡</div>
+                    <h3>رادار المطهرات</h3>
+                    <p>تعرف على الأخلاق السيئة وعلاجها</p>
+                    <span class="menu-badge">وحدة 3</span>
+                </div>
+                
+                <div class="menu-card project4" onclick="startProject(4)">
+                    <div class="menu-icon">🤝</div>
+                    <h3>محاكي الآداب الاجتماعية</h3>
+                    <p>آداب المجالس والجوار والطريق</p>
+                    <span class="menu-badge">وحدة 4</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div class="settings-screen" id="settingsScreen" style="display: none;">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2>⚙️ الإعدادات</h2>
+                <button class="close-settings" onclick="closeSettings()">✕</button>
+            </div>
+            <div class="settings-body">
+                <div class="setting-item">
+                    <span class="setting-label">🔊 الصوت</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" checked onchange="toggleSoundSetting()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">🎆 المؤثرات البصرية</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="effectsToggle" checked onchange="toggleEffectsSetting()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">� تلميحات اللعبة</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="hintsToggle" checked onchange="toggleHintsSetting()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item danger">
+                    <span class="setting-label">🗑️ مسح بيانات الطلاب</span>
+                    <button class="setting-btn danger" onclick="clearAllStudents()">مسح الكل</button>
+                </div>
+                <div class="setting-item info-item">
+                    <span class="setting-label">ℹ️ حول التطبيق</span>
+                    <button class="setting-btn info" onclick="showAppInfo()">عرض المعلومات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Info Screen -->
+    <div class="info-screen" id="infoScreen" style="display: none;">
+        <div class="info-content">
+            <div class="info-header">
+                <h2>ℹ️ حول التطبيق</h2>
+                <button class="close-info" onclick="closeAppInfo()">✕</button>
+            </div>
+            <div class="info-body">
+                <div class="info-logo">🕌</div>
+                <h3 class="app-name">تعلم الأخلاق الإسلامية</h3>
+                <p class="app-version">الإصدار 1.0</p>
+                
+                <div class="info-section">
+                    <h4>👨‍💻 التطوير والإنتاج</h4>
+                    <div class="credit-box developer">
+                        <div class="credit-icon">💻</div>
+                        <div class="credit-details">
+                            <span class="credit-label">مطور التطبيق</span>
+                            <span class="credit-name">محمد إبراهيم حسن</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h4>🎓 الإشراف الأكاديمي</h4>
+                    <p class="info-text">يأتي هذا المشروع تحت إشراف تربوي متخصص، لضمان توافق المحتوى الأكاديمي مع أهداف التعليم الإسلامي ومتطلباته.</p>
+                    <div class="credit-box supervisor">
+                        <div class="credit-icon">👨‍🏫</div>
+                        <div class="credit-details">
+                            <span class="credit-label">المشرف الأكاديمي</span>
+                            <span class="credit-name">أ. عبد الكريم رضي سلمان درباس</span>
+                            <span class="credit-dept">قسم التربية الإسلامية</span>
+                            <span class="credit-school">مدرسة الجابرية الصناعية للبنين</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-footer">
+                    <p> جمعيع الحقوق محفوظة  
+©Hilex Developer 2026
+</p>
+                    <p class="info-thanks">شكراً لاستخدامكم هذا التطبيق 🌟</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <!-- Header with Stats -->
+        <div class="game-header">
+            <div class="stat-box">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-label">النقاط</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-box streak-box">
+                <span class="stat-icon">🔥</span>
+                <span class="stat-label">السلسلة</span>
+                <span class="stat-value" id="streak">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">📊</span>
+                <span class="stat-label">التقدم</span>
+                <span class="stat-value" id="progressDisplay">1/11</span>
+            </div>
+            <button class="back-to-menu-btn" onclick="backToMenuFromGame()" title="العودة للقائمة الرئيسية">
+                <span>🏠</span>
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar-glow"></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Flip Card Container -->
+        <div class="card-container" id="cardContainer">
+            <div class="flip-card" id="flipCard">
+                <!-- Front: Hadith -->
+                <div class="flip-card-front">
+                    <div class="hadith-card">
+                        <div class="card-header">
+                            <span class="hadith-number" id="hadithNumber">الحديث 1</span>
+                            <div class="decoration-line"></div>
+                        </div>
+                        <div class="hadith-content">
+                            <span class="quote-icon">❝</span>
+                            <p class="hadith-text" id="hadithText">جاري تحميل الحديث...</p>
+                            <span class="quote-icon">❞</span>
+                        </div>
+                        <div class="topic-badge">
+                            <span class="topic-icon">📖</span>
+                            <span class="topic-text" id="topicText">...</span>
+                        </div>
+                        <p class="flip-hint">اختر المثال المناسب من الأسفل ↓</p>
+                    </div>
+                </div>
+                
+                <!-- Back: Result -->
+                <div class="flip-card-back">
+                    <div class="result-card" id="resultCard">
+                        <div class="result-icon" id="resultIcon">✅</div>
+                        <h3 class="result-title" id="resultTitle">إجابة صحيحة!</h3>
+                        <div class="explanation-box">
+                            <p id="explanationText"></p>
+                        </div>
+                        <button class="next-btn" onclick="nextQuestion()">
+                            السؤال التالي
+                            <span class="arrow">←</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Examples Grid -->
+        <div class="examples-section">
+            <h3 class="section-title">اختر المثال الصحيح:</h3>
+            <div class="examples-grid" id="examplesGrid">
+                <!-- Examples will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Screen -->
+    <div class="completion-screen" id="completionScreen" style="display: none;">
+        <div class="completion-content">
+            <div class="trophy-animation">🏆</div>
+            <h2 class="completion-title">مبروك! 🎉</h2>
+            <p class="completion-text">أكملت جميع الأحاديث بنجاح</p>
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span class="final-stat-icon">⭐</span>
+                    <span class="final-stat-label">النقاط النهائية</span>
+                    <span class="final-stat-value" id="finalScore">0</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-stat-icon">🔥</span>
+                    <span class="final-stat-label">أعلى سلسلة</span>
+                    <span class="final-stat-value" id="finalStreak">0</span>
+                </div>
+            </div>
+            <div class="achievement-badges" id="achievementBadges">
+                <!-- Badges will be added here -->
+            </div>
+            <button class="restart-btn" onclick="restartApp()">
+                <span>إعادة المحاولة</span>
+                <span class="btn-icon">🔄</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- Project 1: Behavior Modification Lab -->
+    <div class="project-container" id="project1Container" style="display: none;">
+        <div class="project-header">
+            <button class="back-btn" onclick="backToMenu()">← العودة للقائمة</button>
+            <h2 class="project-title">🧪 مختبر تعديل السلوك</h2>
+        </div>
+        
+        <!-- Section Navigation -->
+        <div class="project-nav" id="project1Nav">
+            <button class="nav-dot active" onclick="showSection(1, 0)" title="تعريف السلوك"></button>
+            <button class="nav-dot" onclick="showSection(1, 1)" title="العوامل المؤثرة"></button>
+            <button class="nav-dot" onclick="showSection(1, 2)" title="أساليب التعديل"></button>
+            <span class="section-counter" id="project1Counter">1 / 3</span>
+        </div>
+        
+        <!-- Lesson Content -->
+        <div class="project-content" id="project1Content">
+            <!-- Section 1: Definition -->
+            <div class="content-section active" data-section="0">
+                <div class="section-title-bar">
+                    <h3>📖 تعريف السلوك الاجتماعي</h3>
+                    <span class="section-progress">القسم 1 من 3</span>
+                </div>
+                <div class="content-card">
+                    <p style="font-size: 1.4em; line-height: 2; text-align: center; padding: 40px 20px;">
+                        هو كل ما يصدر عن الإنسان من أقوال وأفعال وتصرفات
+                        <br><br>
+                        <span style="color: #667eea; font-weight: bold;">سواء أكانت ظاهرة أم مضمرة</span>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Section 2: Factors -->
+            <div class="content-section" data-section="1">
+                <div class="section-title-bar">
+                    <h3>🎯 العوامل المؤثرة في السلوك</h3>
+                    <span class="section-progress">القسم 2 من 3</span>
+                </div>
+                <div class="content-card">
+                    <div class="factors-list">
+                        <div class="factor-item">
+                            <span class="factor-num">1</span>
+                            <div class="factor-content">
+                                <h4>التربية</h4>
+                                <p>تبدأ من عمر الإنسان الأول وللبيئة الأسرية دور كبير فيها.</p>
+                            </div>
+                        </div>
+                        <div class="factor-item">
+                            <span class="factor-num">2</span>
+                            <div class="factor-content">
+                                <h4>الرفقة</h4>
+                                <p>للأصحاب والزملاء دور كبير في تكوين الشخصية وتنمية المهارات.</p>
+                            </div>
+                        </div>
+                        <div class="factor-item">
+                            <span class="factor-num">3</span>
+                            <div class="factor-content">
+                                <h4>الإعلام</h4>
+                                <p>يساهم بمختلف أشكاله في نشر الوعي وتثقيف المجتمعات، أو قد يؤثر سلباً.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Methods -->
+            <div class="content-section" data-section="2">
+                <div class="section-title-bar">
+                    <h3>🔧 أساليب تعديل السلوك</h3>
+                    <span class="section-progress">القسم 3 من 3</span>
+                </div>
+                <div class="content-card">
+                    <div class="methods-grid">
+                        <div class="method-card">
+                            <div class="method-icon">👁️</div>
+                            <h4>التغافل عن السلوك السلبي</h4>
+                            <p>عدم مواجهة المنحرف من أول مرة ليعيد اكتشاف خطئه بنفسه.</p>
+                        </div>
+                        <div class="method-card">
+                            <div class="method-icon">💬</div>
+                            <h4>النصيحة</h4>
+                            <p>الخطاب الموجه بقصد التذكير والتعليم وبيان الصحيح والخطأ.</p>
+                        </div>
+                        <div class="method-card">
+                            <div class="method-icon">👥</div>
+                            <h4>الصحبة الصالحة</h4>
+                            <p>لبيان أهمية البيئة التي تحيط بالفرد لحمايته.</p>
+                        </div>
+                        <div class="method-card">
+                            <div class="method-icon">⚖️</div>
+                            <h4>الترغيب والترهيب</h4>
+                            <p>استخدام الوعد بالثواب أو التحذير من العاقبة لتغيير السلوك.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="prevSection(1)">← السابق</button>
+                <button class="section-nav-btn next" onclick="nextSection(1)">التالي →</button>
+            </div>
+        </div>
+        
+        <!-- Activities Section -->
+        <div class="activities-container" id="project1Activities">
+            <div class="activities-header">
+                <h2>🎯 الأنشطة التفاعلية</h2>
+                <p>اختر نشاطاً لاختبار فهمك للوحدة</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startQuiz(1, 'mcq')">
+                    <span class="activity-icon">❓</span>
+                    <h3>اختبار اختيار من متعدد</h3>
+                    <p>اختبر معرفتك بأسئلة عن العوامل وأساليب التعديل</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(1, 'tf')">
+                    <span class="activity-icon">✅❌</span>
+                    <h3>صح أو خطأ</h3>
+                    <p>حدد صحة العبارات حول السلوك الاجتماعي</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(1, 'matching')">
+                    <span class="activity-icon">🔗</span>
+                    <h3>ربط المفاهيم</h3>
+                    <p>اربط كل أسلوب تعديل بتعريفه الصحيح</p>
+                </div>
+            </div>
+            <button class="section-nav-btn" onclick="showLesson(1)" style="margin: 20px auto; display: block;">← العودة للدروس</button>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="project1Quiz">
+            <div class="quiz-progress" id="project1QuizProgress"></div>
+            <div class="quiz-card" id="project1QuizCard">
+                <!-- Quiz content will be loaded here -->
+            </div>
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="endQuiz(1)">إنهاء الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 2: Principles & Values Engine -->
+    <div class="project-container" id="project2Container" style="display: none;">
+        <div class="project-header">
+            <button class="back-btn" onclick="backToMenu()">← العودة للقائمة</button>
+            <h2 class="project-title">⚙️ محرك المبادئ والقيم</h2>
+        </div>
+        
+        <!-- Section Navigation -->
+        <div class="project-nav" id="project2Nav">
+            <button class="nav-dot active" onclick="showSection(2, 0)" title="الصدق"></button>
+            <button class="nav-dot" onclick="showSection(2, 1)" title="الإصلاح"></button>
+            <button class="nav-dot" onclick="showSection(2, 2)" title="صلة الأرحام"></button>
+            <span class="section-counter" id="project2Counter">1 / 3</span>
+        </div>
+        
+        <!-- Lesson Content -->
+        <div class="project-content" id="project2Content">
+            <!-- Section 1: Truthfulness -->
+            <div class="content-section active" data-section="0">
+                <div class="section-title-bar">
+                    <h3>🤲 الصدق</h3>
+                    <span class="section-progress">القسم 1 من 3</span>
+                </div>
+                <div class="content-card highlight">
+                    <p class="definition" style="font-size: 1.4em; line-height: 2; text-align: center;">
+                        هو مطابقة القول للواقع، ويتجاوز القول إلى الفعل
+                    </p>
+                    <div class="fruit-box" style="margin-top: 30px; padding: 25px;">
+                        <span class="fruit-label" style="font-size: 1.5em;">🌟 ثمرته:</span>
+                        <span class="fruit-text" style="font-size: 1.4em;">طرح البركة في المعاملات</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Reconciliation -->
+            <div class="content-section" data-section="1">
+                <div class="section-title-bar">
+                    <h3>🕊️ الإصلاح بين الناس</h3>
+                    <span class="section-progress">القسم 2 من 3</span>
+                </div>
+                <div class="content-card">
+                    <p class="definition" style="font-size: 1.3em; text-align: center; margin-bottom: 30px;">
+                        يقصد به رفع النزاع والتوفيق بين الخصوم
+                    </p>
+                    <div class="stages-container">
+                        <h3 style="text-align: center; margin-bottom: 25px; color: #3498db;">المراحل:</h3>
+                        <div class="stage-item" style="padding: 30px;">
+                            <span class="stage-icon" style="font-size: 2.5em;">🛡️</span>
+                            <div>
+                                <strong style="font-size: 1.3em; color: #3498db;">مرحلة الوقاية:</strong>
+                                <p style="font-size: 1.15em; margin-top: 10px;">حماية العلاقات قبل وقوع الخلاف.</p>
+                            </div>
+                        </div>
+                        <div class="stage-item" style="padding: 30px;">
+                            <span class="stage-icon" style="font-size: 2.5em;">⚡</span>
+                            <div>
+                                <strong style="font-size: 1.3em; color: #e67e22;">مرحلة التدخل:</strong>
+                                <p style="font-size: 1.15em; margin-top: 10px;">التوسط عند وقوع النزاع لإنهاء الخصومة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Family Ties -->
+            <div class="content-section" data-section="2">
+                <div class="section-title-bar">
+                    <h3>🔗 صلة الأرحام</h3>
+                    <span class="section-progress">القسم 3 من 3</span>
+                </div>
+                <div class="content-card">
+                    <p class="subtitle" style="font-size: 1.3em; text-align: center; margin-bottom: 25px; color: #667eea;">درجات الناس في صلة الأرحام:</p>
+                    <div class="levels-list">
+                        <div class="level-item best" style="padding: 30px;">
+                            <div class="level-rank" style="font-size: 3em;">🏆</div>
+                            <div class="level-content">
+                                <h4 style="font-size: 1.5em;">الواصل</h4>
+                                <p style="font-size: 1.15em;">الذي يصل أقاربه وإن قطعوه.</p>
+                                <blockquote style="font-size: 1.1em; margin-top: 15px;">«لَيْسَ الْوَاصِلُ بِالْمُكَافِئِ، وَلَكِنَّ الْوَاصِلَ الَّذِي إِذَا قُطِعَتْ رَحِمُهُ وَصَلَهَا»</blockquote>
+                            </div>
+                        </div>
+                        <div class="level-item medium" style="padding: 30px;">
+                            <div class="level-rank" style="font-size: 3em;">🥈</div>
+                            <div class="level-content">
+                                <h4 style="font-size: 1.5em;">المكافئ</h4>
+                                <p style="font-size: 1.15em;">الذي يصل من وصله فقط.</p>
+                            </div>
+                        </div>
+                        <div class="level-item low" style="padding: 30px;">
+                            <div class="level-rank" style="font-size: 3em;">⚠️</div>
+                            <div class="level-content">
+                                <h4 style="font-size: 1.5em;">القاطع</h4>
+                                <p style="font-size: 1.15em;">الذي يعق رحمه ويقطع التواصل معهم.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="prevSection(2)">← السابق</button>
+                <button class="section-nav-btn next" onclick="nextSection(2)">التالي →</button>
+            </div>
+        </div>
+        
+        <!-- Activities Section -->
+        <div class="activities-container" id="project2Activities">
+            <div class="activities-header">
+                <h2>🎯 الأنشطة التفاعلية</h2>
+                <p>اختر نشاطاً لاختبار فهمك للوحدة</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startQuiz(2, 'mcq')">
+                    <span class="activity-icon">❓</span>
+                    <h3>اختبار اختيار من متعدد</h3>
+                    <p>اختبر معرفتك بالصدق والإصلاح وصلة الأرحام</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(2, 'tf')">
+                    <span class="activity-icon">✅❌</span>
+                    <h3>صح أو خطأ</h3>
+                    <p>حدد صحة العبارات حول المبادئ والقيم</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(2, 'ordering')">
+                    <span class="activity-icon">📊</span>
+                    <h3>ترتيب الدرجات</h3>
+                    <p>رتب درجات صلة الأرحام من الأفضل للأسوأ</p>
+                </div>
+            </div>
+            <button class="section-nav-btn" onclick="showLesson(2)" style="margin: 20px auto; display: block;">← العودة للدروس</button>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="project2Quiz">
+            <div class="quiz-progress" id="project2QuizProgress"></div>
+            <div class="quiz-card" id="project2QuizCard"></div>
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="endQuiz(2)">إنهاء الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 3: Behavioral Purifiers Radar -->
+    <div class="project-container" id="project3Container" style="display: none;">
+        <div class="project-header">
+            <button class="back-btn" onclick="backToMenu()">← العودة للقائمة</button>
+            <h2 class="project-title">📡 رادار المطهرات السلوكية</h2>
+        </div>
+        
+        <!-- Section Navigation -->
+        <div class="project-nav" id="project3Nav">
+            <button class="nav-dot active" onclick="showSection(3, 0)" title="سوء الظن"></button>
+            <button class="nav-dot" onclick="showSection(3, 1)" title="الكبر"></button>
+            <button class="nav-dot" onclick="showSection(3, 2)" title="الحسد"></button>
+            <button class="nav-dot" onclick="showSection(3, 3)" title="الغش"></button>
+            <span class="section-counter" id="project3Counter">1 / 4</span>
+        </div>
+        
+        <!-- Lesson Content -->
+        <div class="project-content" id="project3Content">
+            <!-- Section 1: Suspicion -->
+            <div class="content-section active" data-section="0">
+                <div class="section-title-bar">
+                    <h3>👁️ سوء الظن</h3>
+                    <span class="section-progress">القسم 1 من 4</span>
+                </div>
+                <div class="radar-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="radar-header suspicion">
+                        <span class="radar-icon" style="font-size: 4em;">👁️</span>
+                        <h3 style="font-size: 2em;">سوء الظن</h3>
+                    </div>
+                    <div class="radar-body" style="padding: 40px;">
+                        <p class="definition" style="font-size: 1.4em; line-height: 2; text-align: center; padding: 30px;">
+                            هو اعتقاد الشر في الناس مع احتمال اعتقاد الخير فيهم
+                        </p>
+                        <div class="cure-box" style="margin-top: 30px; padding: 30px;">
+                            <span class="cure-label" style="font-size: 1.5em;">💊 العلاج:</span>
+                            <p style="font-size: 1.25em; margin-top: 15px;">التثبت في الأخبار، وعدم الاستعجال في الحكم.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Arrogance -->
+            <div class="content-section" data-section="1">
+                <div class="section-title-bar">
+                    <h3>👑 الكبر</h3>
+                    <span class="section-progress">القسم 2 من 4</span>
+                </div>
+                <div class="radar-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="radar-header arrogance">
+                        <span class="radar-icon" style="font-size: 4em;">👑</span>
+                        <h3 style="font-size: 2em;">الكبر</h3>
+                    </div>
+                    <div class="radar-body" style="padding: 40px;">
+                        <p class="definition" style="font-size: 1.4em; line-height: 2; text-align: center; padding: 30px;">
+                            هو خُلُق باطن يستعظم فيه الإنسان نفسه ويستهين بالناس
+                        </p>
+                        <div class="symptoms" style="justify-content: center; margin-top: 20px;">
+                            <span class="symptom-tag" style="font-size: 1.1em; padding: 12px 20px;">الاستهزاء والسخرية</span>
+                            <span class="symptom-tag" style="font-size: 1.1em; padding: 12px 20px;">تصعير الخد للناس</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Envy -->
+            <div class="content-section" data-section="2">
+                <div class="section-title-bar">
+                    <h3>💚 الحسد</h3>
+                    <span class="section-progress">القسم 3 من 4</span>
+                </div>
+                <div class="radar-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="radar-header envy">
+                        <span class="radar-icon" style="font-size: 4em;">💚</span>
+                        <h3 style="font-size: 2em;">الحسد</h3>
+                    </div>
+                    <div class="radar-body" style="padding: 40px;">
+                        <p class="definition" style="font-size: 1.4em; line-height: 2; text-align: center; padding: 30px;">
+                            هو كراهية النعمة وحب زوالها عن المنعم عليه
+                        </p>
+                        <div class="levels-box" style="padding: 30px;">
+                            <h4 style="font-size: 1.4em; text-align: center; margin-bottom: 20px;">مراتب الحسد:</h4>
+                            <ul style="font-size: 1.2em;">
+                                <li style="padding: 15px;">تمني زوال النعمة</li>
+                                <li style="padding: 15px;">تمني الحصول على مثلها مع زوالها عن الآخر</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Cheating -->
+            <div class="content-section" data-section="3">
+                <div class="section-title-bar">
+                    <h3>⚖️ الغش</h3>
+                    <span class="section-progress">القسم 4 من 4</span>
+                </div>
+                <div class="radar-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="radar-header cheating">
+                        <span class="radar-icon" style="font-size: 4em;">⚖️</span>
+                        <h3 style="font-size: 2em;">الغش</h3>
+                    </div>
+                    <div class="radar-body" style="padding: 40px;">
+                        <p class="definition" style="font-size: 1.4em; line-height: 2; text-align: center; padding: 30px;">
+                            هو خلط الجيد بالرديء، وهو ضد النصح
+                        </p>
+                        <div class="damage-list" style="padding: 30px;">
+                            <h4 style="font-size: 1.4em; text-align: center; margin-bottom: 20px;">أضراره:</h4>
+                            <div class="damage-item" style="font-size: 1.2em; padding: 15px;">❌ محق البركة في المعاملات المالية</div>
+                            <div class="damage-item" style="font-size: 1.2em; padding: 15px;">❌ انتشار الظلم والجريمة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="prevSection(3)">← السابق</button>
+                <button class="section-nav-btn next" onclick="nextSection(3)">التالي →</button>
+            </div>
+        </div>
+        
+        <!-- Activities Section -->
+        <div class="activities-container" id="project3Activities">
+            <div class="activities-header">
+                <h2>🎯 الأنشطة التفاعلية</h2>
+                <p>اختر نشاطاً لاختبار فهمك للوحدة</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startQuiz(3, 'mcq')">
+                    <span class="activity-icon">❓</span>
+                    <h3>اختبار اختيار من متعدد</h3>
+                    <p>اختبر معرفتك بالأخلاق السيئة وعلاجها</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(3, 'cure')">
+                    <span class="activity-icon">💊</span>
+                    <h3>ما هو العلاج؟</h3>
+                    <p>حدد العلاج المناسب لكل خلق سيء</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(3, 'matching')">
+                    <span class="activity-icon">🔗</span>
+                    <h3>ربط الخلق بالتعريف</h3>
+                    <p>اربط كل خلق سيء بتعريفه الصحيح</p>
+                </div>
+            </div>
+            <button class="section-nav-btn" onclick="showLesson(3)" style="margin: 20px auto; display: block;">← العودة للدروس</button>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="project3Quiz">
+            <div class="quiz-progress" id="project3QuizProgress"></div>
+            <div class="quiz-card" id="project3QuizCard"></div>
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="endQuiz(3)">إنهاء الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 4: Social Etiquettes Simulator -->
+    <div class="project-container" id="project4Container" style="display: none;">
+        <div class="project-header">
+            <button class="back-btn" onclick="backToMenu()">← العودة للقائمة</button>
+            <h2 class="project-title">🤝 محاكي الآداب الاجتماعية</h2>
+        </div>
+        
+        <!-- Section Navigation -->
+        <div class="project-nav" id="project4Nav">
+            <button class="nav-dot active" onclick="showSection(4, 0)" title="آداب المجالس"></button>
+            <button class="nav-dot" onclick="showSection(4, 1)" title="آداب الجوار"></button>
+            <button class="nav-dot" onclick="showSection(4, 2)" title="آداب الطريق"></button>
+            <span class="section-counter" id="project4Counter">1 / 3</span>
+        </div>
+        
+        <!-- Lesson Content -->
+        <div class="project-content" id="project4Content">
+            <!-- Section 1: Meetings -->
+            <div class="content-section active" data-section="0">
+                <div class="section-title-bar">
+                    <h3>🪑 آداب المجالس</h3>
+                    <span class="section-progress">القسم 1 من 3</span>
+                </div>
+                <div class="etiquette-section" style="max-width: 800px; margin: 0 auto;">
+                    <div class="section-header meetings" style="padding: 30px;">
+                        <span class="section-icon" style="font-size: 3em;">🪑</span>
+                        <h3 style="font-size: 1.8em;">آداب المجالس</h3>
+                    </div>
+                    <div class="etiquette-list" style="padding: 40px;">
+                        <div class="etiquette-item" style="padding: 25px 0;">
+                            <span class="etiquette-num" style="width: 45px; height: 45px; font-size: 1.3em;">1</span>
+                            <p style="font-size: 1.3em;"><strong style="color: #3498db;">السلام:</strong> عند الدخول وعند الانصراف.</p>
+                        </div>
+                        <div class="etiquette-item" style="padding: 25px 0;">
+                            <span class="etiquette-num" style="width: 45px; height: 45px; font-size: 1.3em;">2</span>
+                            <p style="font-size: 1.3em;"><strong style="color: #3498db;">التوسع للمداخل:</strong> ليرتاح الجالسون.</p>
+                        </div>
+                        <div class="etiquette-item" style="padding: 25px 0;">
+                            <span class="etiquette-num" style="width: 45px; height: 45px; font-size: 1.3em;">3</span>
+                            <p style="font-size: 1.3em;"><strong style="color: #3498db;">تجنب التناجي:</strong> نهى النبي ﷺ عن تناجي اثنين دون الثالث.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Neighbors -->
+            <div class="content-section" data-section="1">
+                <div class="section-title-bar">
+                    <h3>🏠 آداب الجوار</h3>
+                    <span class="section-progress">القسم 2 من 3</span>
+                </div>
+                <div class="etiquette-section" style="max-width: 800px; margin: 0 auto;">
+                    <div class="section-header neighbors" style="padding: 30px;">
+                        <span class="section-icon" style="font-size: 3em;">🏠</span>
+                        <h3 style="font-size: 1.8em;">آداب الجوار</h3>
+                    </div>
+                    <div class="etiquette-list" style="padding: 40px;">
+                        <div class="etiquette-item" style="padding: 25px 0;">
+                            <span class="etiquette-num" style="width: 45px; height: 45px; font-size: 1.3em;">1</span>
+                            <p style="font-size: 1.3em;"><strong style="color: #27ae60;">كف الأذى:</strong> مثل عدم إلقاء القمامة أو إزعاجهم بالأصوات.</p>
+                        </div>
+                        <div class="etiquette-item" style="padding: 25px 0;">
+                            <span class="etiquette-num" style="width: 45px; height: 45px; font-size: 1.3em;">2</span>
+                            <div class="hadith-box" style="padding: 25px;">
+                                <p style="font-size: 1.3em; color: #333;"><strong>التهادي:</strong> "تهادوا تحابوا"</p>
+                                <span class="hadith-desc" style="font-size: 1.1em;">لزرع الحب والتآلف بين الجيران</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Road -->
+            <div class="content-section" data-section="2">
+                <div class="section-title-bar">
+                    <h3>🛤️ آداب الطريق</h3>
+                    <span class="section-progress">القسم 3 من 3</span>
+                </div>
+                <div class="etiquette-section" style="max-width: 800px; margin: 0 auto;">
+                    <div class="section-header road" style="padding: 30px;">
+                        <span class="section-icon" style="font-size: 3em;">🛤️</span>
+                        <h3 style="font-size: 1.8em;">آداب الطريق</h3>
+                    </div>
+                    <div class="etiquette-grid" style="padding: 40px;">
+                        <div class="road-rule" style="padding: 30px;">
+                            <span class="rule-icon" style="font-size: 3em;">👁️</span>
+                            <p style="font-size: 1.2em;">غض البصر وكف الأذى</p>
+                        </div>
+                        <div class="road-rule" style="padding: 30px;">
+                            <span class="rule-icon" style="font-size: 3em;">👋</span>
+                            <p style="font-size: 1.2em;">إلقاء السلام ورده</p>
+                        </div>
+                        <div class="road-rule" style="padding: 30px;">
+                            <span class="rule-icon" style="font-size: 3em;">🧹</span>
+                            <p style="font-size: 1.2em;">إماطة الأذى عن الطريق</p>
+                            <small style="font-size: 1em;">كإزالة الزجاج أو الحجر</small>
+                        </div>
+                        <div class="road-rule" style="padding: 30px;">
+                            <span class="rule-icon" style="font-size: 3em;">🤲</span>
+                            <p style="font-size: 1.2em;">إرشاد الضال وإعانة المحتاج</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="prevSection(4)">← السابق</button>
+                <button class="section-nav-btn next" onclick="nextSection(4)">التالي →</button>
+            </div>
+        </div>
+        
+        <!-- Activities Section -->
+        <div class="activities-container" id="project4Activities">
+            <div class="activities-header">
+                <h2>🎯 الأنشطة التفاعلية</h2>
+                <p>اختر نشاطاً لاختبار فهمك للوحدة</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card" onclick="startQuiz(4, 'mcq')">
+                    <span class="activity-icon">❓</span>
+                    <h3>اختبار اختيار من متعدد</h3>
+                    <p>اختبر معرفتك بآداب المجالس والجوار والطريق</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(4, 'scenario')">
+                    <span class="activity-icon">🎭</span>
+                    <h3>سيناريو تفاعلي</h3>
+                    <p>حدد السلوك المناسب في مواقف مختلفة</p>
+                </div>
+                <div class="activity-card" onclick="startQuiz(4, 'matching')">
+                    <span class="activity-icon">🔗</span>
+                    <h3>ربط الآداب بالمواقف</h3>
+                    <p>اربط كل أدب بالموقف المناسب له</p>
+                </div>
+            </div>
+            <button class="section-nav-btn" onclick="showLesson(4)" style="margin: 20px auto; display: block;">← العودة للدروس</button>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="project4Quiz">
+            <div class="quiz-progress" id="project4QuizProgress"></div>
+            <div class="quiz-card" id="project4QuizCard"></div>
+            <div class="section-navigation">
+                <button class="section-nav-btn" onclick="endQuiz(4)">إنهاء الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Name Input Modal -->
+    <div class="modal-overlay" id="studentNameModal" style="display: none;">
+        <div class="modal-content">
+            <h2>👋 أهلاً بك!</h2>
+            <p>أدخل اسمك للبدء في التحدي</p>
+            <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." maxlength="20">
+            <div class="modal-buttons">
+                <button class="modal-btn primary" onclick="confirmStudentName()">ابدأ التحدي</button>
+                <button class="modal-btn secondary" onclick="closeStudentModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Mode: Student Selection -->
+    <div class="teacher-panel" id="teacherPanel" style="display: none;">
+        <div class="panel-header">
+            <h2>👨‍🏫 لوحة المعلم</h2>
+            <button class="close-panel" onclick="closeTeacherPanel()">✕</button>
+        </div>
+        <div class="panel-content">
+            <div class="student-manager">
+                <h3>إدارة الطلاب</h3>
+                <div class="add-student-row">
+                    <input type="text" id="newStudentName" placeholder="اسم الطالب الجديد">
+                    <button onclick="addStudent()">➕ إضافة</button>
+                </div>
+                <div class="students-list" id="studentsList">
+                    <!-- Students will be added here -->
+                </div>
+            </div>
+            <div class="competition-controls">
+                <h3>🎯 التحكم في المسابقة</h3>
+                <button class="competition-btn" onclick="startCompetition()">🏁 بدء المسابقة</button>
+                <button class="competition-btn secondary" onclick="showLeaderboard()">📊 عرض النتائج</button>
+                <button class="competition-btn danger" onclick="resetCompetition()">🔄 إعادة تعيين</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div class="leaderboard-screen" id="leaderboardScreen" style="display: none;">
+        <div class="leaderboard-content">
+            <h2>🏆 لوحة المتصدرين</h2>
+            <div class="leaderboard-table" id="leaderboardTable">
+                <!-- Leaderboard entries will be added here -->
+            </div>
+            <div class="teacher-grading" id="teacherGrading" style="display: none;">
+                <h3>📝 منح الدرجات</h3>
+                <div class="grading-controls">
+                    <label>الدرجة للفائز الأول:</label>
+                    <input type="number" id="grade1" value="100" min="0" max="100">
+                    <label>الدرجة للفائز الثاني:</label>
+                    <input type="number" id="grade2" value="90" min="0" max="100">
+                    <label>الدرجة للفائز الثالث:</label>
+                    <input type="number" id="grade3" value="80" min="0" max="100">
+                    <button onclick="assignGrades()">✅ منح الدرجات</button>
+                </div>
+            </div>
+            <div class="leaderboard-buttons">
+                <button onclick="backToMenu()">← العودة للقائمة</button>
+                <button class="teacher-btn" onclick="showTeacherPanelFromLeaderboard()">👨‍🏫 لوحة المعلم</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
